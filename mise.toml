@@ -1,0 +1,36 @@
+# mise dotfiles — https://mise.jdx.dev/dotfiles.html
+# This is the single source of truth for every symlinked config in this
+# repo, replacing the old hand-rolled scripts/link_configs.sh.
+#
+# Every entry's real-machine content was imported as-is from what was
+# already running on this MacBook (via `mise bootstrap dotfiles add`, run
+# once by hand) — this repo does not invent configs for tools that already
+# had a working setup. `config/tmux`, `config/starship`, `config/zsh`,
+# `config/maccy` have no existing counterpart and stay as originally
+# designed for Omarchy parity.
+
+[settings]
+dotfiles.root = "~/projects/workstation/config"
+dotfiles.default_mode = "symlink"
+
+[dotfiles]
+# --- Imported as-is from the existing live setup ---
+"~/.config/aerospace"                = "config/aerospace"
+"~/.config/karabiner/karabiner.json" = "config/karabiner/karabiner.json"
+"~/.config/alacritty/alacritty.toml" = "config/alacritty/alacritty.toml"
+"~/.config/nvim"                     = "config/nvim"
+"~/.config/btop/btop.conf"            = "config/btop/btop.conf"
+"~/.config/btop/themes/braun-dark.theme" = "config/btop/themes/braun-dark.theme"
+"~/.config/git/ignore"                = "config/git/ignore"
+"~/.config/htop/htoprc"               = "config/htop/htoprc"
+"~/.config/zed/settings.json"         = "config/zed/settings.json"
+# Custom Zed theme family (Braun Dark + Braun Light) — see theme/palette.md
+"~/.config/zed/themes/braun.json"     = "config/zed/themes/braun.json"
+
+# --- Designed for this repo (no pre-existing equivalent) ---
+"~/.config/tmux/tmux.conf" = "config/tmux/tmux.conf"
+"~/.config/starship.toml"  = "config/starship/starship.toml"
+
+# --- Edit entry: appends one sourcing line to ~/.zshrc, touches nothing else ---
+"~/.zshrc/workstation" = { block = 'source "$HOME/projects/workstation/config/zsh/zshrc"' }
+

@@ -1,0 +1,34 @@
+# Sourced from ~/.zshrc — see scripts/link_configs.sh
+# Shell stack mirrors Omarchy exactly: zsh + starship + zoxide.
+
+export EDITOR="nvim"
+export VISUAL="nvim"
+export WORKSTATION_DIR="$HOME/projects/workstation"
+
+# --- History ---
+HISTFILE="$HOME/.zsh_history"
+HISTSIZE=50000
+SAVEHIST=50000
+setopt SHARE_HISTORY HIST_IGNORE_DUPS HIST_IGNORE_SPACE
+
+# --- Completion ---
+autoload -Uz compinit && compinit
+
+# --- Aliases (Omarchy-flavored: short, muscle-memory friendly) ---
+alias ls="ls -G"
+alias ll="ls -lahG"
+alias vim="nvim"
+alias v="nvim"
+alias tm="tmux attach || tmux new"
+alias reload="source ~/.zshrc"
+alias cat="bat 2>/dev/null || cat"
+alias top="btop 2>/dev/null || top"
+
+# --- Tools ---
+command -v zoxide >/dev/null && eval "$(zoxide init zsh)"
+command -v starship >/dev/null && eval "$(starship init zsh)"
+
+# --- Homebrew (Apple Silicon) ---
+if [ -x /opt/homebrew/bin/brew ]; then
+  eval "$(/opt/homebrew/bin/brew shellenv)"
+fi

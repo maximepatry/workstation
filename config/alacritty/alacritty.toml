@@ -1,0 +1,100 @@
+
+# Colors: theme/palette.md ("Braun Dark") — replaces the previous tokyo_night
+# import so this repo doesn't depend on the untracked alacritty-theme clone.
+[colors.primary]
+background = "#2a2626"
+foreground = "#f6f6f0"
+
+[colors.cursor]
+text = "#2a2626"
+cursor = "#ed7d05"
+
+[colors.selection]
+text = "#2a2626"
+background = "#4a4340"
+
+# blue/cyan have no direct source in the Braun accent set (it's a warm-only
+# palette) — approximated with muted/orange rather than inventing a new hue.
+[colors.normal]
+black   = "#2a2626"
+red     = "#bf1a1a"
+green   = "#27923d"
+yellow  = "#f1b73a"
+blue    = "#948c86"
+magenta = "#ed3e1b"
+cyan    = "#ed7d05"
+white   = "#f6f6f0"
+
+[colors.bright]
+black   = "#4a4340"
+red     = "#bf1a1a"
+green   = "#27923d"
+yellow  = "#f1b73a"
+blue    = "#948c86"
+magenta = "#ed3e1b"
+cyan    = "#ed7d05"
+white   = "#f6f6f0"
+
+[cursor]
+style = "Block"
+unfocused_hollow = true
+
+[font]
+size = 16
+
+[font.normal]
+family = "Fira Code"
+style = "Regular"
+
+[[keyboard.bindings]]
+action = "Paste"
+key = "V"
+mods = "Command"
+
+[[keyboard.bindings]]
+action = "Copy"
+key = "C"
+mods = "Command"
+
+[[keyboard.bindings]]
+action = "Quit"
+key = "Q"
+mods = "Command"
+
+[[keyboard.bindings]]
+action = "SpawnNewInstance"
+key = "N"
+mods = "Command"
+
+[[keyboard.bindings]]
+action = "ToggleFullscreen"
+key = "Return"
+mods = "Command"
+
+[[keyboard.bindings]]
+action = "IncreaseFontSize"
+key = "Equals"
+mods = "Command"
+
+[mouse]
+hide_when_typing = true
+
+[scrolling]
+history = 10000
+multiplier = 3
+
+[selection]
+save_to_clipboard = false
+semantic_escape_chars = ",│`|:\"' ()[]{}<>"
+
+#[window]
+#decorations = "none"
+
+[window.padding]
+x = 7
+y = 0
+
+[[keyboard.bindings]]
+key = "Return"
+mods = "Shift"
+chars = "\u001b\r"
