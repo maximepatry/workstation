@@ -36,7 +36,7 @@ cyan    = "#ed7d05"
 white   = "#f6f6f0"
 
 [cursor]
-style = "Block"
+style = "Underline"
 unfocused_hollow = true
 
 [font]
@@ -87,8 +87,8 @@ multiplier = 3
 save_to_clipboard = false
 semantic_escape_chars = ",│`|:\"' ()[]{}<>"
 
-#[window]
-#decorations = "none"
+[window]
+decorations = "none"
 
 [window.padding]
 x = 7

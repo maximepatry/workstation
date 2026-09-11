@@ -1,59 +1,38 @@
-# Starship prompt — matches Omarchy's "contextualizes without visual noise"
-# approach. Docs: https://starship.rs/config/
+# Starship prompt — flat and typographic: color carries meaning, whitespace
+# is the only separator, no background fills or arrow glyphs.
 # Colors: theme/palette.md ("Braun Dark")
 
 format = """
-[](fg:#27923d)[ $directory]($style)\
-[](fg:#27923d bg:#ed7d05)[$git_branch$git_status]($style)\
-[](fg:#ed7d05)
-$character"""
+[mp](bold #ed7d05) [@](#948c86) $directory$git_branch$git_status$cmd_duration$character"""
+
+right_format = """$kubernetes"""
 
 add_newline = true
 
 [character]
-success_symbol = "[❯](bold #27923d)"
-error_symbol = "[❯](bold #bf1a1a)"
+success_symbol = "[>](bold #27923d)"
+error_symbol = "[>](bold #bf1a1a)"
 
 [directory]
-style = "bg:#27923d fg:#2a2626 bold"
-format = "[$path]($style)"
+style = "bold #f6f6f0"
+format = "[$path]($style) "
 truncation_length = 3
 truncate_to_repo = true
 
 [git_branch]
-style = "bg:#ed7d05 fg:#2a2626 bold"
-format = "[ $symbol$branch]($style)"
-symbol = " "
+style = "#ed7d05"
+format = "[$branch]($style) "
 
 [git_status]
-style = "bg:#ed7d05 fg:#2a2626 bold"
-format = '[$all_status$ahead_behind ]($style)'
+style = "#f1b73a"
+format = "[$all_status$ahead_behind]($style) "
 
 [cmd_duration]
 min_time = 2000
-format = "took [$duration](#f1b73a) "
+style = "#948c86"
+format = "[$duration]($style) "
 
-[nodejs]
-symbol = " "
-format = "[$symbol$version]($style) "
+[kubernetes]
+disabled = false
 style = "#27923d"
-
-[python]
-symbol = " "
-format = "[$symbol$version]($style) "
-style = "#f1b73a"
-
-[rust]
-symbol = " "
-format = "[$symbol$version]($style) "
-style = "#bf1a1a"
-
-[golang]
-symbol = " "
-format = "[$symbol$version]($style) "
-style = "#ed7d05"
-
-[docker_context]
-symbol = " "
-format = "[$symbol$context]($style) "
-style = "#ed7d05"
+format = "[$context]($style)"

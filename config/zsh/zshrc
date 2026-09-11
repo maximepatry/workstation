@@ -23,6 +23,7 @@ alias tm="tmux attach || tmux new"
 alias reload="source ~/.zshrc"
 alias cat="bat 2>/dev/null || cat"
 alias top="btop 2>/dev/null || top"
+alias k="kubectl"
 
 # --- Tools ---
 command -v zoxide >/dev/null && eval "$(zoxide init zsh)"
