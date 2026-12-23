@@ -16,6 +16,7 @@ either file, update this table too; nothing here is generated.
 | Alt+H/J/K/L     | Focus window left/down/up/right                       |
 | Alt+Shift+H/J/K/L | Move window left/down/up/right                      |
 | Alt+Y           | Focus right, join it downward, tile horizontally (custom) |
+| Alt+M           | Re-apply master + stack layout (3+ windows auto-tile this way: one left half, rest stacked right) |
 | Alt+/           | Tiles layout (horizontal/vertical)                    |
 | Alt+,           | Accordion layout                                      |
 | Alt+Shift+Minus / Alt+Shift+Equal | Resize (smart -50 / +50)          |
