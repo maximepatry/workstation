@@ -122,6 +122,7 @@ alt-slash = 'layout tiles horizontal vertical'
 alt-comma = 'layout accordion horizontal vertical'
 alt-f = 'fullscreen'
 alt-y = ['focus right', 'join-with down', 'layout tiles horizontal']
+alt-m = 'exec-and-forget ~/.config/aerospace/master-stack.sh' # re-apply master + stack layout
 # See: https://nikitabobko.github.io/AeroSpace/commands#focus
 alt-h = 'focus left'
 alt-j = 'focus down'
@@ -236,6 +237,14 @@ alt-shift-l = ['join-with right', 'mode main']
 [[on-window-detected]]
 if.app-name-regex-substring = '.*'
 run = 'layout tiling'
+check-further-callbacks = true
+
+# Master + stack: with 3+ windows, one window takes the left half and the
+# rest stack top-to-bottom on the right half. See master-stack.sh.
+# Skipped during startup so AeroSpace doesn't rebuild once per existing window.
+[[on-window-detected]]
+if.during-aerospace-startup = false
+run = 'exec-and-forget ~/.config/aerospace/master-stack.sh'
 
 # force certain workspaces to certain monitors
 [workspace-to-monitor-force-assignment]
